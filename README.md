@@ -41,11 +41,18 @@ For end users, I should protect personal information, explain limitations clearl
 
 ## Running the notebook
 
-From the repository directory, install the dependencies and launch JupyterLab:
+Use Python 3.12. From the repository directory, install the dependencies and launch JupyterLab:
 
 ```bash
-python -m pip install -r requirements.txt jupyterlab
+python -m pip install -r requirements.txt "tensorflow==2.18.*" jupyterlab
 python -m jupyterlab Michael_Foster_ProjectTwo.ipynb
 ```
 
 Keep both Python helper files in the same directory as the notebook. Run the cells in order from a fresh kernel to initialize the model and exploration settings before training. Training results can vary because the agent uses random starting positions, action choices, and replay samples.
+
+### Versions and tested result
+
+- **TensorFlow:** `requirements.txt` fixes NumPy at 1.26.4 but leaves TensorFlow open. TensorFlow 2.22.1 crashed with that NumPy version, while 2.18.1 worked, so the command above asks for 2.18.
+- **Python:** the requirements could not be installed on Python 3.13.
+- **Result:** in one full run of the notebook's code, the agent reached a 100% win rate after 367 epochs, in about 9 minutes on a CPU. It then passed `completion_check()`, winning from every eligible starting cell.
+- **Saved output:** the notebook is stored without its results. Run it to see the training log and maze images.
